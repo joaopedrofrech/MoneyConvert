@@ -8,6 +8,7 @@ from moneyconvert.services.models import ConversionResult
 
 
 class ConversionHistory:
+    # gerencia o histórico local em formato csv
     fieldnames = [
         "timestamp",
         "amount",
@@ -23,6 +24,7 @@ class ConversionHistory:
         self.path.parent.mkdir(parents=True, exist_ok=True)
 
     def append(self, result: ConversionResult) -> None:
+        # cria o cabeçalho apenas no primeiro registro
         file_exists = self.path.exists()
         with self.path.open("a", newline="", encoding="utf-8") as file:
             writer = csv.DictWriter(file, fieldnames=self.fieldnames)

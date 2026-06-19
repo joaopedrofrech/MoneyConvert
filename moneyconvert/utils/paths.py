@@ -5,6 +5,7 @@ from pathlib import Path
 
 
 def resource_path(relative_path: str) -> Path:
+    # localiza recursos tanto no projeto quanto no aplicativo empacotado
     bundle_root = getattr(sys, "_MEIPASS", None)
     if bundle_root:
         return Path(bundle_root) / relative_path
@@ -12,6 +13,7 @@ def resource_path(relative_path: str) -> Path:
 
 
 def user_data_dir() -> Path:
+    # escolhe uma pasta persistente adequada ao sistema operacional
     if sys.platform == "darwin":
         return Path.home() / "Library" / "Application Support" / "MoneyConvert"
     return Path.home() / ".moneyconvert"

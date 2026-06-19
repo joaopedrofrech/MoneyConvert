@@ -33,6 +33,7 @@ THEME = {
 
 
 def rounded_rectangle(canvas: tk.Canvas, x1: int, y1: int, x2: int, y2: int, radius: int, **kwargs) -> int:
+    # desenha os contornos arredondados usados na interface
     points = [
         x1 + radius,
         y1,
@@ -63,6 +64,7 @@ def rounded_rectangle(canvas: tk.Canvas, x1: int, y1: int, x2: int, y2: int, rad
 
 
 class GlassPanel(tk.Canvas):
+    # cria os painéis principais com fundo e bordas arredondadas
     def __init__(self, parent: tk.Misc, padding: int = 20) -> None:
         super().__init__(parent, bg=THEME["window"], highlightthickness=0, bd=0)
         self.padding = padding
@@ -94,6 +96,7 @@ class GlassPanel(tk.Canvas):
 
 
 class RoundedButton(tk.Canvas):
+    # cria um botão visual personalizado sobre o canvas
     def __init__(
         self,
         parent: tk.Misc,
@@ -128,6 +131,7 @@ class RoundedButton(tk.Canvas):
 
 
 class RoundedEntry(tk.Canvas):
+    # envolve o campo de texto com o estilo visual do aplicativo
     def __init__(self, parent: tk.Misc, textvariable: tk.StringVar, width: int = 180, readonly: bool = False) -> None:
         super().__init__(parent, width=width, height=46, bg=THEME["panel"], highlightthickness=0, bd=0)
         self.textvariable = textvariable
@@ -157,6 +161,7 @@ class RoundedEntry(tk.Canvas):
 
 
 class RoundedSelect(tk.Canvas):
+    # exibe as opções em um menu com rótulos personalizados
     def __init__(
         self,
         parent: tk.Misc,
@@ -207,6 +212,7 @@ class RoundedSelect(tk.Canvas):
 
 
 class MoneyConvertApp(tk.Tk):
+    # monta a janela principal e conecta a interface aos serviços
     def __init__(self) -> None:
         super().__init__()
         self.title(APP_NAME)
@@ -288,6 +294,7 @@ class MoneyConvertApp(tk.Tk):
         )
 
     def _build_layout(self) -> None:
+        # organiza cabeçalho, conversor, gráfico e histórico
         self.columnconfigure(0, weight=1)
         self.rowconfigure(0, weight=1)
 
@@ -319,6 +326,7 @@ class MoneyConvertApp(tk.Tk):
         self._build_history_panel(content)
 
     def _build_converter_panel(self, parent: ttk.Frame) -> None:
+        # monta a cotação em destaque e os campos de conversão
         panel_shell = GlassPanel(parent, padding=22)
         panel_shell.grid(row=0, column=0, sticky="ew", pady=(0, 14))
         panel_shell.configure(height=374)
@@ -362,6 +370,7 @@ class MoneyConvertApp(tk.Tk):
         ttk.Label(actions, textvariable=self.result_var, style="Muted.TLabel").grid(row=0, column=3, sticky="e")
 
     def _build_chart_panel(self, parent: ttk.Frame) -> None:
+        # monta os controles e a área de desenho do gráfico
         panel_shell = GlassPanel(parent, padding=22)
         panel_shell.grid(row=1, column=0, sticky="nsew")
         panel = panel_shell.body
@@ -381,6 +390,7 @@ class MoneyConvertApp(tk.Tk):
         self.chart_canvas.bind("<Leave>", lambda _event: self.chart_canvas.delete("hover"))
 
     def _build_history_panel(self, parent: ttk.Frame) -> None:
+        # monta a lista rolável de conversões salvas
         panel_shell = GlassPanel(parent, padding=18)
         panel_shell.grid(row=1, column=1, sticky="nsew")
         panel = panel_shell.body
@@ -435,6 +445,7 @@ class MoneyConvertApp(tk.Tk):
         return left <= x <= right and top <= y <= bottom
 
     def convert(self) -> None:
+        # salva a conversão válida e atualiza os painéis
         try:
             result = self.converter.convert(self.amount_var.get(), self.source_var.get(), self.target_var.get())
         except ValidationError as exc:
@@ -464,6 +475,7 @@ class MoneyConvertApp(tk.Tk):
         self._set_current_rate(result.source_currency, result.target_currency, result.rate, result.online)
 
     def _refresh_current_rate(self) -> None:
+        # atualiza a cotação principal conforme o par selecionado
         source_currency = self.source_var.get()
         target_currency = self.target_var.get()
         if source_currency == target_currency:
@@ -506,6 +518,7 @@ class MoneyConvertApp(tk.Tk):
         self.converted_amount_var.set(f"{amount * self.current_rate:,.2f}")
 
     def _refresh_history(self) -> None:
+        # recria a lista com os registros mais recentes
         for child in self.history_list.winfo_children():
             child.destroy()
 
@@ -593,6 +606,7 @@ class MoneyConvertApp(tk.Tk):
         return f"{number:.2f}"
 
     def _refresh_chart(self) -> None:
+        # busca os dados do período selecionado e redesenha o gráfico
         days = PERIOD_DAYS[self.period_var.get()]
         source_currency = self.source_var.get()
         target_currency = self.target_var.get()
@@ -628,6 +642,7 @@ class MoneyConvertApp(tk.Tk):
         )
 
     def _draw_chart(self, points: list[tuple[object, float]], online: bool) -> None:
+        # ajusta a escala para destacar a variação real do período
         canvas = self.chart_canvas
         canvas.delete("all")
         self.chart_points = []
@@ -695,6 +710,7 @@ class MoneyConvertApp(tk.Tk):
             )
 
     def _show_chart_hover(self, event: tk.Event) -> None:
+        # destaca o ponto mais próximo da posição do cursor
         if not self.chart_points:
             return
         canvas = self.chart_canvas

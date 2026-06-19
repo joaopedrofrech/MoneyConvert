@@ -15,6 +15,7 @@ class ExchangeAPIError(RuntimeError):
 
 
 class ExchangeRateClient:
+    # consulta taxas atuais e históricas na api
     def __init__(self, timeout: int = 8) -> None:
         self.timeout = timeout
         self.base_url = API_BASE_URL
@@ -24,6 +25,7 @@ class ExchangeRateClient:
         if source == target:
             return 1.0, True
 
+        # usa a taxa local quando a consulta online falha
         try:
             payload = self._get_json(f"{self.base_url}/rate/{source}/{target}")
             return float(payload["rate"]), True
@@ -51,6 +53,7 @@ class ExchangeRateClient:
         return self.get_fallback_history(source, target, days), False
 
     def _get_json(self, url: str) -> dict:
+        # limita o tamanho da resposta recebida por segurança
         try:
             request = Request(url, headers={"User-Agent": "MoneyConvert/0.1"})
             with urlopen(request, timeout=self.timeout, context=self.ssl_context) as response:

@@ -4,6 +4,7 @@ from datetime import datetime
 
 @dataclass(frozen=True)
 class ConversionResult:
+    # representa o resultado completo de uma conversão
     amount: float
     source_currency: str
     target_currency: str
@@ -15,6 +16,7 @@ class ConversionResult:
 
 @dataclass(frozen=True)
 class ChartStats:
+    # agrupa os indicadores resumidos do gráfico
     high: float
     low: float
     variation: float

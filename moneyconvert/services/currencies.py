@@ -18,11 +18,13 @@ class CurrencyOption:
 
 
 class CurrencyCatalog:
+    # carrega e organiza as moedas disponíveis para os seletores
     def __init__(self, client: ExchangeRateClient | None = None) -> None:
         self.client = client or ExchangeRateClient()
 
     def load(self) -> list[CurrencyOption]:
         api_options = self._load_from_api()
+        # mantém um catálogo local caso a api não responda
         if not api_options:
             api_options = [
                 CurrencyOption(code=code, name=name, flag=CURRENCY_FLAGS.get(code, "¤"))

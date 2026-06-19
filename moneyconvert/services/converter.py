@@ -8,11 +8,13 @@ from moneyconvert.services.validation import ValidationError
 
 
 class CurrencyConverter:
+    # coordena a validação, a cotação e o cálculo da conversão
     def __init__(self, rate_client: ExchangeRateClient | None = None, supported_codes: set[str] | None = None) -> None:
         self.rate_client = rate_client or ExchangeRateClient()
         self.supported_codes = supported_codes
 
     def convert(self, raw_amount: str, source: str, target: str) -> ConversionResult:
+        # valida os dados antes de consultar a taxa de câmbio
         amount = parse_amount(raw_amount)
         validate_currency_pair(source, target, self.supported_codes)
         try:
@@ -30,6 +32,7 @@ class CurrencyConverter:
         )
 
     def chart_data(self, source: str, target: str, days: int) -> tuple[list[tuple[object, float]], ChartStats, bool]:
+        # prepara os pontos e as estatísticas exibidos no gráfico
         validate_currency_pair(source, target, self.supported_codes)
         try:
             points, online = self.rate_client.get_history(source, target, days)

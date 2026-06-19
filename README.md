@@ -27,6 +27,7 @@ Aplicativo desktop de conversao de moedas desenvolvido em Python com interface g
 Use Python 3.10 ou superior.
 
 ```bash
+python3 -m pip install -r requirements.txt
 python3 -m moneyconvert
 ```
 
@@ -35,6 +36,7 @@ Opcionalmente, crie um ambiente virtual para o projeto:
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
+python -m pip install -r requirements.txt
 python -m moneyconvert
 ```
 
@@ -62,6 +64,10 @@ moneyconvert/
   storage/       Persistencia local
 tests/           Testes automatizados da regra de negocio
 ```
+
+## Padroes e nomenclaturas
+
+O codigo segue as convencoes do Python: funcoes e variaveis em `snake_case`, classes em `PascalCase` e constantes em `UPPER_CASE`. Código sempre em ingles e comentarios em portugues para facilitar.
 
 ## Observacao sobre empacotamento
 
