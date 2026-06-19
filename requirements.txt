@@ -1,1 +1,3 @@
-# o projeto utiliza apenas módulos da biblioteca padrão do Python
+certifi>=2024.2.2
+
+# tkinter acompanha a instalação do python e não é distribuído pelo pip

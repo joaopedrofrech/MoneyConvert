@@ -7,6 +7,8 @@ from pathlib import Path
 from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
 
+import certifi
+
 from moneyconvert.config.settings import API_BASE_URL, FALLBACK_RATES_TO_BRL, MAX_API_RESPONSE_BYTES
 
 
@@ -86,7 +88,9 @@ class ExchangeRateClient:
 
     @staticmethod
     def _create_ssl_context() -> ssl.SSLContext:
+        # prioriza o pacote de certificados instalado pelo requirements
         candidates = [
+            Path(certifi.where()),
             Path("/etc/ssl/cert.pem"),
             Path("/opt/homebrew/etc/openssl@3/cert.pem"),
         ]

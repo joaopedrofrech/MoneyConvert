@@ -31,6 +31,14 @@ python3 -m pip install -r requirements.txt
 python3 -m moneyconvert
 ```
 
+O Tkinter faz parte da instalacao do Python e nao pode ser instalado pelo `pip`. Para verificar sua disponibilidade:
+
+```bash
+python3 -m tkinter
+```
+
+No Ubuntu ou Debian, se necessario, instale-o com `sudo apt install python3-tk`.
+
 Opcionalmente, crie um ambiente virtual para o projeto:
 
 ```bash
